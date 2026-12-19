@@ -1,0 +1,4 @@
+.android-sdk/
+android/.gradle/
+android/build/
+android/app/build/

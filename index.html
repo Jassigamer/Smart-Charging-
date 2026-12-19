@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#050816">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VoltPulse">
+  <meta name="application-name" content="VoltPulse">
+  <meta name="msapplication-TileColor" content="#050816">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>VoltPulse Charging Monitor &amp; AOD</title>
+  <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22VoltPulse%20Charging%20Monitor%20%26%20AOD%22%2C%22short_name%22%3A%22VoltPulse%22%2C%22description%22%3A%22Live battery charging telemetry and always-on display%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22fullscreen%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23050816%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27110%27%20fill%3D%27%23050816%27%2F%3E%3Cpath%20d%3D%27M292%2058L128%20286h118l-26%20168l164-250H268z%27%20fill%3D%27%237cfcff%27%2F%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D'>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050816'/%3E%3Cpath d='M37 7 16 36h15l-3 21 20-31H33z' fill='%237cfcff'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050816'/%3E%3Cpath d='M37 7 16 36h15l-3 21 20-31H33z' fill='%237cfcff'/%3E%3C/svg%3E">
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050816;color:#edfaff;font-family:Inter,"Segoe UI",system-ui,sans-serif}body{overflow-x:hidden}.app{min-height:100vh;padding:18px clamp(14px,3vw,42px) 32px;background:radial-gradient(circle at 70% -10%,rgba(86,79,255,.18),transparent 32%),radial-gradient(circle at -10% 45%,rgba(0,245,255,.10),transparent 30%),#050816}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:auto}.topbar-actions{display:flex;align-items:center;gap:8px}.brand{display:flex;align-items:center;gap:12px}.bolt{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#64efff,#7c63ff);box-shadow:0 0 24px #62eaff55}.bolt svg{width:22px}.brand h1{font-size:clamp(16px,2vw,21px);margin:0;letter-spacing:.2px}.brand small{color:#7f91ad}.status-pill{display:flex;gap:8px;align-items:center;padding:8px 11px;border:1px solid #ffffff18;border-radius:999px;background:#ffffff0a;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#63ffb0;box-shadow:0 0 10px #63ffb0}.grid{max-width:1200px;margin:18px auto 0;display:grid;grid-template-columns:minmax(260px,.8fr) minmax(320px,1.2fr);gap:16px}.card{position:relative;border:1px solid #ffffff18;border-radius:24px;background:linear-gradient(145deg,#ffffff10,#ffffff05);box-shadow:0 18px 50px #0005,inset 0 1px #ffffff12;overflow:hidden;backdrop-filter:blur(18px)}.hero{min-height:430px;padding:22px}.card-title{display:flex;justify-content:space-between;align-items:center}.card-title h2{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:#91a3bf;margin:0}.battery-stage{height:330px;display:grid;place-items:center;position:relative}.battery{position:relative;width:175px;height:310px;border:4px solid #d7efff55;border-radius:30px;background:#08101f;box-shadow:0 0 0 8px #ffffff08,0 0 50px var(--glow,#00ddff33);overflow:hidden}.battery:before{content:"";position:absolute;width:58px;height:10px;border-radius:8px 8px 0 0;background:#d7efff55;left:54px;top:-14px}.liquid{position:absolute;left:0;right:0;bottom:0;height:var(--level,50%);background:linear-gradient(180deg,#74f9ffcc,#37caffaa 45%,#675cffbb);box-shadow:0 0 35px #54e9ff;transition:height 1.2s ease}.liquid:before{content:"";position:absolute;width:220%;height:36px;left:-60%;top:-18px;border-radius:45%;background:#76efff88;animation:wave 4s linear infinite}.liquid:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#fff5 50%,transparent 70%);animation:shine 3s linear infinite}@keyframes wave{to{transform:rotate(360deg)}}@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.battery-value{position:absolute;z-index:3;inset:0;display:grid;place-content:center;text-align:center;text-shadow:0 2px 20px #000}.battery-value strong{font-size:58px;line-height:.9}.battery-value span{color:#cdeeff;font-size:12px;letter-spacing:2px}.charge-state{position:absolute;bottom:12px;z-index:4;font-size:12px;color:#83fff0}.right{display:grid;gap:16px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}.metric{padding:15px 12px;border-radius:18px;background:#ffffff08;border:1px solid #ffffff0d}.metric label{display:block;color:#8192ad;font-size:11px;text-transform:uppercase;letter-spacing:1.2px}.metric strong{display:block;font-size:25px;margin-top:7px}.metric small{color:#66ecff}.chart-card{height:230px;padding:16px}.chart-card canvas{width:100%;height:165px}.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.controls .card{padding:16px}.control-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:#9caec8;font-size:13px}.control-row select,.control-row input[type=range]{max-width:160px}.select,select{background:#12192d;color:#fff;border:1px solid #ffffff20;border-radius:9px;padding:7px}.switch{width:46px;height:26px;background:#272e45;border-radius:99px;padding:3px;border:0;cursor:pointer}.switch i{display:block;width:20px;height:20px;border-radius:50%;background:#8892aa;transition:.25s}.switch.on{background:#247f99}.switch.on i{transform:translateX(20px);background:#77fbff;box-shadow:0 0 12px #77fbff}.bottom{max-width:1200px;margin:16px auto 0;display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.peaks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px}.peak{background:#ffffff08;border-radius:16px;padding:13px}.peak label{color:#8292ab;font-size:11px}.peak strong{display:block;font-size:20px;margin-top:5px}.eta{text-align:center;padding:16px}.eta strong{font-size:34px;display:block}.eta span{color:#8d9db6;font-size:12px}.unit-toggle{border:1px solid #ffffff20;border-radius:9px;padding:6px 9px;background:#12192d;color:#fff}.simulation-note{max-width:1200px;margin:12px auto 0;color:#778aa8;font-size:11px;text-align:center}.btn{border:1px solid #71efff55;background:#61eaff18;color:#dff;font-weight:700;border-radius:12px;padding:10px 14px;cursor:pointer}.install-btn{display:none}.aod{position:fixed;z-index:50;inset:0;background:#000;color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;touch-action:none;transition:filter .3s}.aod.open{display:flex}.aod-content{text-align:center;position:relative}.aod-clock{font-size:clamp(58px,16vw,100px);font-weight:200;letter-spacing:-3px}.aod-date{color:#777;font-size:13px;margin-top:-8px}.power-ring{width:min(70vw,310px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:28px auto 18px;position:relative;background:conic-gradient(#55efff var(--aod-progress,50%),#111 var(--aod-progress,50%));box-shadow:0 0 35px #35dfff22}.power-ring:before{content:"";position:absolute;inset:11px;border-radius:50%;background:#000}.power-ring-inner{z-index:2}.power-ring-inner strong{display:block;font-size:42px}.power-ring-inner span{color:#66efff}.orbit{position:absolute;z-index:3;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #55efff;top:50%;left:50%;transform-origin:0 0;animation:orbit 3s linear infinite}@keyframes orbit{from{transform:rotate(0deg) translateX(155px) rotate(0deg)}to{transform:rotate(360deg) translateX(155px) rotate(-360deg)}}.aod-meta{display:flex;justify-content:center;gap:30px}.aod-meta strong{display:block;font-size:18px}.aod-meta span{color:#777;font-size:11px}.aod-hint{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));color:#555;font-size:11px}.aod-controls{position:absolute;top:18px;right:18px}.aod-controls input{width:90px}.particle{position:absolute;border-radius:50%;background:#58eaff;width:2px;height:2px;opacity:.25;animation:float linear infinite}@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-20vh)}}.exit-aod{position:absolute;left:18px;top:18px;opacity:.35}.wake-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#55f1ff;margin-left:5px}.simulation-label{color:#ffc46b}@media(max-width:850px){.grid{grid-template-columns:1fr}.hero{min-height:390px}.battery-stage{height:290px}.battery{height:270px}.bottom{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.chart-card{height:220px}}@media(max-width:520px){.app{padding:12px 10px 24px}.brand h1{font-size:15px}.brand small{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.metric:last-child{grid-column:1/-1}.peaks{grid-template-columns:1fr 1fr}.topbar{align-items:flex-start}.topbar-actions{flex-wrap:wrap;justify-content:flex-end}.bottom{grid-template-columns:1fr}.orbit{animation-name:orbitMobile}@keyframes orbitMobile{from{transform:rotate(0deg) translateX(34vw) rotate(0deg)}to{transform:rotate(360deg) translateX(34vw) rotate(-360deg)}}}
+  </style>
+</head>
+<body>
+  <main class="app" id="dashboard">
+    <header class="topbar">
+      <div class="brand"><div class="bolt"><svg viewBox="0 0 24 24" fill="none"><path d="M13.5 2 5 13h6l-1 9 8.5-12H13z" fill="white"/></svg></div><div><h1>VoltPulse</h1><small>Charging Monitor &amp; AOD</small></div></div>
+      <div class="topbar-actions">
+        <button class="btn install-btn" id="installApp">Install app</button>
+        <div class="status-pill"><i class="dot" id="statusDot"></i><span id="sourceStatus">Connecting battery</span></div>
+      </div>
+    </header>
+    <section class="grid">
+      <article class="card hero">
+        <div class="card-title"><h2>Battery</h2><button class="btn" id="openAod">AOD</button></div>
+        <div class="battery-stage">
+          <div class="battery" id="batteryGauge"><div class="liquid" id="liquid"></div><div class="battery-value"><strong id="levelBig">--</strong><span>% CHARGED</span></div><div class="charge-state" id="chargeState">Detecting…</div></div>
+        </div>
+      </article>
+      <div class="right">
+        <section class="card metrics">
+          <div class="metric"><label>Charging current</label><strong id="amps">0.00 A</strong><small id="ampsMa">0 mA</small></div>
+          <div class="metric"><label>Battery voltage</label><strong id="voltage">0.00 V</strong><small id="voltageMv">0 mV</small></div>
+          <div class="metric"><label>Wattage</label><strong id="watts">0.00 W</strong><small id="powerState">standby</small></div>
+          <div class="metric"><label>Temperature</label><strong id="temp">-- °C</strong><small id="tempState">normal</small></div>
+          <div class="metric"><label>Battery health</label><strong id="health">96%</strong><small id="cycles">482 cycles</small></div>
+          <div class="metric"><label>Battery API</label><strong id="apiState">…</strong><small id="apiDetail">hardware level</small></div>
+        </section>
+        <section class="card chart-card"><div class="card-title"><h2>Live telemetry</h2><small id="chartLegend" style="color:#67efff">● Current &nbsp; ● Voltage</small></div><canvas id="chart"></canvas></section>
+      </div>
+    </section>
+    <section class="controls" style="max-width:1200px;margin:16px auto 0">
+      <article class="card">
+        <div class="card-title"><h2>Controls</h2></div>
+        <div class="control-row"><span>Demo Mode</span><button class="switch" id="demoToggle" aria-label="Toggle demo mode"><i></i></button></div>
+        <div class="control-row"><span>Temperature unit</span><button class="unit-toggle" id="unitToggle">°C</button></div>
+      </article>
+      <article class="card">
+        <div class="card-title"><h2>Charge estimate</h2></div>
+        <div class="control-row"><span>Battery capacity</span><select id="capacity"><option value="3000">3000 mAh</option><option value="4000" selected>4000 mAh</option><option value="5000">5000 mAh</option><option value="6000">6000 mAh</option></select></div>
+        <div class="control-row"><span>Simulated charge</span><input id="demoLevel" type="range" min="1" max="99" value="58" disabled></div>
+      </article>
+    </section>
+    <section class="bottom">
+      <article class="card peaks"><div class="card-title" style="grid-column:1/-1"><h2>Session peaks</h2></div><div class="peak"><label>Max current</label><strong id="peakAmps">0 A</strong></div><div class="peak"><label>Max watts</label><strong id="peakWatts">0 W</strong></div><div class="peak"><label>Max temperature</label><strong id="peakTemp">-- °C</strong></div></article>
+      <article class="card eta"><div class="card-title"><h2>Time to full</h2></div><strong id="etaCountdown">--:--:--</strong><span id="etaClock">Completion --:--</span></article>
+    </section>
+    <p class="simulation-note"><span class="simulation-label">Simulation indicator:</span> current, voltage, wattage, temperature and health/cycle values are simulated estimates. Browser battery data is hardware-reported when permitted.</p>
+  </main>
+
+  <section class="aod" id="aod" aria-hidden="true">
+    <button class="btn exit-aod" id="exitAod">×</button>
+    <div class="aod-controls"><input id="brightness" type="range" min="5" max="100" value="65" aria-label="AOD brightness"></div>
+    <div class="aod-content">
+      <div class="aod-clock" id="aodClock">00:00</div><div class="aod-date" id="aodDate"></div>
+      <div class="power-ring" id="powerRing"><i class="orbit"></i><div class="power-ring-inner"><strong id="aodLevel">--%</strong><span id="aodWatts">0 W</span></div></div>
+      <div class="aod-meta"><div><strong id="aodEta">--:--</strong><span>ETA</span></div><div><strong id="aodTemp">--°</strong><span>TEMP</span></div></div>
+    </div>
+    <div class="aod-hint">Double-tap anywhere to exit <i class="wake-dot"></i></div>
+  </section>
+
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const state = {battery:null,nativeBattery:null,demo:false,unit:'C',level:58,charging:false,amps:0,voltage:3.95,watts:0,temp:30,health:96,cycles:482,peakAmps:0,peakWatts:0,peakTemp:30,history:[],etaSeconds:0,wakeLock:null};
+      let lastTap=0,aodTimer=null,pixelShiftTimer=null,installPrompt=null;
+      const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+      const fmtTime=s=>{if(!isFinite(s)||s<0)return '--:--:--';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=Math.floor(s%60);return [h,m,sec].map(x=>String(x).padStart(2,'0')).join(':')};
+
+      async function initBattery(){
+        if(!('getBattery' in navigator)){ $('apiState').textContent='Unavailable'; $('apiDetail').textContent='simulation active'; $('sourceStatus').textContent='Demo / simulated source'; return;}
+        try{
+          state.battery=await navigator.getBattery();$('apiState').textContent='Available';$('apiDetail').textContent='real battery level';
+          ['levelchange','chargingchange','chargingtimechange','dischargingtimechange'].forEach(e=>state.battery.addEventListener(e,update));
+          update();
+        }catch(e){$('apiState').textContent='Denied';$('apiDetail').textContent='simulation active';}
+      }
+      function realLevel(){if(state.nativeBattery) return state.nativeBattery.level;if(state.battery) return state.battery.level*100;return state.level}
+      function isCharging(){if(state.demo) return true;if(state.nativeBattery) return state.nativeBattery.charging;return !!(state.battery&&state.battery.charging)}
+      function update(){
+        const level=state.demo?state.level:realLevel();state.level=level;state.charging=isCharging();
+        $('chargeState').textContent=state.charging?'Charging':'Unplugged';
+        $('sourceStatus').textContent=state.demo?'Demo mode active':(state.battery?'Battery API active':'Simulation active');
+        if(state.charging&&!$('aod').classList.contains('open')&&!state.demo) openAod();
+      }
+      function simTick(){
+        const demoCharge=state.demo || state.charging;
+        let level=state.demo?state.level:(state.battery?state.battery.level*100:state.level);
+        if(state.demo){level=clamp(level+.018+Math.random()*0.006,1,99.9);state.level=level;$('demoLevel').value=Math.round(level);}
+        const remaining=100-level;
+        const capacity=+$('capacity').value;
+        const curve=0.78+Math.sin(Date.now()/32000)*.09+(remaining/100)*.18;
+        state.amps=demoCharge?clamp((capacity/1000)*curve*(0.7+remaining/200),.35,8):0;
+        state.voltage=3.3+(level/100)*.92+(demoCharge?.12:0)+Math.random()*.012;
+        state.watts=demoCharge?state.amps*state.voltage:0;
+        state.temp=clamp(27+(demoCharge?(state.watts/26)*8:0)+(remaining/100)*2+(Math.random()-.5)*.35,24,46);
+        state.peakAmps=Math.max(state.peakAmps,state.amps);state.peakWatts=Math.max(state.peakWatts,state.watts);state.peakTemp=Math.max(state.peakTemp,state.temp);
+        const efficiency=.91, usableAh=capacity/1000*(remaining/100)*.85/efficiency;
+        state.etaSeconds=demoCharge&&state.amps>0?(usableAh/state.amps*3600):0;
+        render(level);
+      }
+      function tempText(c){return state.unit==='C'?`${c.toFixed(1)} °C`:`${(c*9/5+32).toFixed(1)} °F`}
+      function render(level){
+        $('levelBig').textContent=Math.round(level);$('liquid').style.setProperty('--level',level+'%');
+        $('amps').textContent=state.amps.toFixed(2)+' A';$('ampsMa').textContent=Math.round(state.amps*1000)+' mA';
+        $('voltage').textContent=state.voltage.toFixed(2)+' V';$('voltageMv').textContent=Math.round(state.voltage*1000)+' mV';
+        $('watts').textContent=state.watts.toFixed(2)+' W';$('powerState').textContent=state.watts>25?'rapid charging':(state.watts>0?'charging':'standby');
+        $('temp').textContent=tempText(state.temp);$('tempState').textContent=state.temp>38?'warm':(state.temp>34?'elevated':'normal');
+        $('peakAmps').textContent=state.peakAmps.toFixed(2)+' A';$('peakWatts').textContent=state.peakWatts.toFixed(1)+' W';$('peakTemp').textContent=tempText(state.peakTemp);
+        $('etaCountdown').textContent=fmtTime(state.etaSeconds);
+        if(state.etaSeconds){const end=new Date(Date.now()+state.etaSeconds*1000);$('etaClock').textContent='Completion '+end.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}else $('etaClock').textContent='Completion --:--';
+        document.documentElement.style.setProperty('--glow',state.watts>25?'#ff50dc55':'#00ddff33');
+        $('aodLevel').textContent=Math.round(level)+'%';$('aodWatts').textContent=state.watts.toFixed(1)+' W';$('aodEta').textContent=fmtTime(state.etaSeconds).slice(0,5);$('aodTemp').textContent=(state.unit==='C'?state.temp.toFixed(0)+'°':(state.temp*9/5+32).toFixed(0)+'°');
+        $('powerRing').style.setProperty('--aod-progress',level+'%');
+      }
+      function drawChart(){
+        const c=$('chart');if(!c)return;const r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;
+        const x=c.getContext('2d');if(!x)return;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,r.width,r.height);
+        x.strokeStyle='#ffffff12';x.lineWidth=1;for(let i=1;i<4;i++){const y=r.height*i/4;x.beginPath();x.moveTo(0,y);x.lineTo(r.width,y);x.stroke()}
+        const points=state.history;if(points.length<2)return;
+        const draw=(key,color,max)=>{
+          x.beginPath();points.forEach((p,i)=>{const px=i/(points.length-1)*r.width,py=r.height-(p[key]/max)*r.height*.82-8;i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=2;x.shadowBlur=8;x.shadowColor=color;x.stroke();x.shadowBlur=0;
+        };draw('amps','#55efff',8);draw('voltage','#a879ff',5);
+      }
+      setInterval(()=>{simTick();state.history.push({amps:state.amps,voltage:state.voltage});if(state.history.length>90)state.history.shift();drawChart()},1000);
+      window.addEventListener('resize',drawChart);
+
+      $('demoToggle').onclick=()=>{
+        state.demo=!state.demo;$('demoToggle').classList.toggle('on',state.demo);$('demoLevel').disabled=!state.demo;
+        if(state.demo){state.level=+$('demoLevel').value;update();setTimeout(openAod,900)}else update();
+      };
+      $('demoLevel').oninput=e=>{if(state.demo){state.level=+e.target.value}};
+      $('capacity').onchange=()=>simTick();
+      $('unitToggle').onclick=()=>{state.unit=state.unit==='C'?'F':'C';$('unitToggle').textContent='°'+state.unit;render(state.level)};
+      $('openAod').onclick=openAod;$('exitAod').onclick=closeAod;
+
+      async function openAod(){
+
+        const a=$('aod');a.classList.add('open');a.setAttribute('aria-hidden','false');
+        if(!document.fullscreenElement){try{await document.documentElement.requestFullscreen()}catch(e){}}
+        try{if('wakeLock' in navigator)state.wakeLock=await navigator.wakeLock.request('screen')}catch(e){}
+        if(!aodTimer){createParticles();aodTimer=setInterval(updateAodClock,1000);pixelShiftTimer=setInterval(pixelShift,30000)}
+      }
+      function closeAod(){
+        $('aod').classList.remove('open');$('aod').setAttribute('aria-hidden','true');if(state.wakeLock){state.wakeLock.release();state.wakeLock=null}
+        if(aodTimer){clearInterval(aodTimer);aodTimer=null}if(pixelShiftTimer){clearInterval(pixelShiftTimer);pixelShiftTimer=null}
+      }
+      $('aod').addEventListener('pointerup',e=>{const now=Date.now();if(now-lastTap<320&&e.target.id!=='exitAod')closeAod();lastTap=now});
+      $('brightness').oninput=e=>$('aod').style.filter=`brightness(${.35+e.target.value/155})`;
+      function updateAodClock(){const d=new Date();$('aodClock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});$('aodDate').textContent=d.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})}
+      function pixelShift(){const a=$('aod');const x=(Math.random()*6-3),y=(Math.random()*6-3);a.style.transform=`translate(${x}px,${y}px)`;setTimeout(()=>a.style.transform='',300)}
+      function createParticles(){if($('aod').querySelector('.particle'))return;for(let i=0;i<22;i++){const p=document.createElement('i');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDuration=(8+Math.random()*18)+'s';p.style.animationDelay=-Math.random()*20+'s';$('aod').appendChild(p)}}
+      window.receiveNativeBattery=(level,charging,voltageMv,temperatureC)=>{
+        state.nativeBattery={level:clamp(Number(level)||0,0,100),charging:Boolean(charging),voltageMv:Number(voltageMv)||0,temperatureC:Number(temperatureC)||30};
+        state.level=state.nativeBattery.level;
+        if(state.nativeBattery.temperatureC>0)state.temp=state.nativeBattery.temperatureC;
+        if(state.nativeBattery.voltageMv>0)state.voltage=state.nativeBattery.voltageMv/1000;
+        update();
+      };
+      window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').style.display='inline-block'});
+      $('installApp').addEventListener('click',async()=>{if(!installPrompt){alert('To install VoltPulse on Android, open Chrome menu > Add to Home screen. Full offline installability may require hosting with an external manifest and service worker.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installApp').style.display='none'});
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&state.wakeLock===null&&$('aod').classList.contains('open'))openAod()});
+      updateAodClock();initBattery();simTick();
+    })();
+  </script>
+</body>
+</html>
